@@ -7,8 +7,9 @@ import { FaArrowLeft, FaClock, FaArrowRight, FaUser } from 'react-icons/fa6'
 import { getPostBySlug, getRelatedPosts } from '@/lib/blog/queries'
 import { categoryStyle } from '@/lib/blog/constants'
 import { BlogCard } from '@/components/blog/BlogCard'
+import { SITE_URL } from '@/lib/site'
 
-const BASE_URL = 'https://segwae.com'
+const BASE_URL = SITE_URL
 
 // Dedupe the lookup so generateMetadata and the page share one query per request.
 const getPost = cache((slug: string) => getPostBySlug(slug))

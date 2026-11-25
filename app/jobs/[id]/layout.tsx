@@ -1,8 +1,9 @@
 import { cache } from 'react'
 import type { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
+import { SITE_URL } from '@/lib/site'
 
-const BASE_URL = 'https://segwae.com'
+const BASE_URL = SITE_URL
 
 const EMPLOYMENT_TYPE: Record<string, string> = {
   full_time: 'FULL_TIME',

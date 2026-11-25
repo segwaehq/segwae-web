@@ -21,6 +21,7 @@ import {
 } from "react-icons/fa6";
 import * as FaIcons from "react-icons/fa6";
 import { useSocialPlatforms } from "@/hooks/useSocialPlatforms";
+import { PROFILE_DISPLAY_PREFIX } from '@/lib/site';
 
 // Utility function to convert icon identifier to React icon component
 const getIconComponent = (iconId: string) => {
@@ -187,7 +188,7 @@ export default function ProfileClient({ profile }: { profile: UserProfile }) {
           <circle cx="12" cy="12" r="9" />
           <path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" />
         </svg>
-        Public profile · segwae.com/{handle}
+        Public profile · {PROFILE_DISPLAY_PREFIX}{handle}
       </div>
 
       {/* Card */}

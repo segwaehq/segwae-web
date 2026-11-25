@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { getProducts } from '@/lib/supabase'
 import StoreClient from './StoreClient'
+import { PROFILE_DISPLAY_PREFIX } from '@/lib/site'
 
 export const metadata = {
   title: 'Store — Segwae',
@@ -97,7 +98,7 @@ export default async function StorePage() {
               <div className="relative z-10">
                 <div className="text-[20px] font-satoshi font-extrabold tracking-[-0.01em] text-white">Maya Chen</div>
                 <div className="text-[13px] font-medium text-white/70 mt-0.5">Product Designer</div>
-                <div className="text-[11.5px] font-semibold text-white/55 mt-2.5 tracking-[0.02em]">segwae.com/maya</div>
+                <div className="text-[11.5px] font-semibold text-white/55 mt-2.5 tracking-[0.02em]">{PROFILE_DISPLAY_PREFIX}maya</div>
               </div>
             </div>
           </div>

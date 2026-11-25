@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SITE_DOMAIN, SUPPORT_EMAIL } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Terms of Service - Segwae',
@@ -125,7 +126,7 @@ export default function TermsOfService() {
           <p className="text-grey2 dark:text-content-muted">
             Your use of Segwae is also governed by our Privacy Policy, available at{' '}
             <a href="/privacy-policy" className="text-mainPurple dark:text-[#b9a4f7] hover:underline">
-              segwae.com/privacy-policy
+              {SITE_DOMAIN}/privacy-policy
             </a>
           </p>
         </section>
@@ -193,8 +194,8 @@ export default function TermsOfService() {
           <h2 className="font-spaceGrotesk font-bold text-3xl mb-4">16. Contact Information</h2>
           <p className="text-grey2 dark:text-content-muted mb-3">For questions about these Terms, contact us at:</p>
           <ul className="list-none text-grey2 dark:text-content-muted space-y-2">
-            <li>Email: support@segwae.com</li>
-            <li>Website: <a href="/contact" className="text-mainPurple dark:text-[#b9a4f7] hover:underline">segwae.com/contact</a></li>
+            <li>Email: {SUPPORT_EMAIL}</li>
+            <li>Website: <a href="/contact" className="text-mainPurple dark:text-[#b9a4f7] hover:underline">{SITE_DOMAIN}/contact</a></li>
           </ul>
         </section>
       </div>

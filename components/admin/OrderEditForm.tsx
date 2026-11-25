@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { profileUrl } from '@/lib/site'
 
 interface CardDesign {
   nameOnCard: string
@@ -98,9 +99,8 @@ export default function OrderEditForm({ order }: Props) {
   const customerName = order.users?.name || order.guest_name || 'Guest'
   const customerEmail = order.users?.email || order.guest_email || '—'
   const customerPhone = order.users?.phone || order.guest_phone || ''
-  const profileLink = order.users
-    ? `https://segwae.com/${order.users.custom_username || order.users.username}`
-    : null
+  const profileHandle = order.users?.custom_username || order.users?.username
+  const profileLink = profileHandle ? profileUrl(profileHandle) : null
 
   const handleStatusUpdate = async () => {
     if (!statusNote.trim()) {

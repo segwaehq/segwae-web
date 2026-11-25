@@ -63,7 +63,7 @@ function LoginForm() {
               onChange={(e) => setEmail(e.target.value)}
               required
               className="w-full px-4 py-3 rounded-xl border border-grey4 dark:border-line dark:bg-surface-sunken focus:border-mainPurple dark:focus:border-[#6a4fb0] focus:ring-2 focus:ring-mainPurple/20 outline-none transition-all font-openSans dark:text-content dark:placeholder:text-content-subtle"
-              placeholder="admin@segwae.com"
+              placeholder="admin@getsegwae.com"
             />
           </div>
 

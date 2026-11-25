@@ -3,6 +3,7 @@ import { getUserProfile } from '@/lib/supabase'
 import { trackProfileView } from '@/lib/analytics'
 import type { Metadata } from 'next'
 import ProfileClient from './ProfileClient'
+import { SITE_URL } from '@/lib/site'
 
 interface ProfilePageProps {
   // params: { username: string }
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: ProfilePageProps): Promise<Me
       description: profile.bio || `${profile.title} | Professional networking profile`,
       images: profile.profile_image_url
         ? [{ url: profile.profile_image_url }]
-        : [{ url: 'https://segwae.com/logo.png' }],
+        : [{ url: `${SITE_URL}/logo.png` }],
     },
   }
 }

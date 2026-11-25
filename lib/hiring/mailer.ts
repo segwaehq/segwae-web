@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { resolveMergeTags } from './templates'
 import { logApplicationEmail } from './queries'
+import { NOREPLY_EMAIL } from '@/lib/site'
 
 export async function sendViaZeptomail(to: string, subject: string, htmlBody: string): Promise<void> {
   const apiKey = process.env.ZEPTOMAIL_API_KEY
@@ -17,7 +18,7 @@ export async function sendViaZeptomail(to: string, subject: string, htmlBody: st
     },
     body: JSON.stringify({
       from: {
-        address: process.env.ZEPTOMAIL_FROM_ADDRESS ?? 'noreply@segwae.com',
+        address: process.env.ZEPTOMAIL_FROM_ADDRESS ?? NOREPLY_EMAIL,
         name: 'Segwae Hiring',
       },
       to: [{ email_address: { address: to } }],

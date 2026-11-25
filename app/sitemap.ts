@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import { getPublishedPostsForSitemap } from '@/lib/blog/queries'
+import { SITE_URL } from '@/lib/site'
 
-const BASE_URL = 'https://segwae.com'
+const BASE_URL = SITE_URL
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const supabase = await createClient()

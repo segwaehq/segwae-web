@@ -4,17 +4,18 @@ import { FaPenNib } from 'react-icons/fa6'
 import { getPublishedPosts, BLOG_PAGE_SIZE } from '@/lib/blog/queries'
 import { BLOG_CATEGORIES } from '@/lib/blog/constants'
 import { BlogCard } from '@/components/blog/BlogCard'
+import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Career Blog | Segwae',
   description:
     'Practical guides on job hunting, remote work, salaries, and career growth for African professionals. The Segwae career playbook.',
-  alternates: { canonical: 'https://segwae.com/blog' },
+  alternates: { canonical: `${SITE_URL}/blog` },
   openGraph: {
     title: 'Career Blog | Segwae',
     description:
       'Practical guides on job hunting, remote work, salaries, and career growth for African professionals.',
-    url: 'https://segwae.com/blog',
+    url: `${SITE_URL}/blog`,
     type: 'website',
   },
 }

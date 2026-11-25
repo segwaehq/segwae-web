@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getJobById } from "@/lib/hiring/queries";
 import { JobDetail } from "@/components/hiring/JobDetail";
+import { SITE_URL } from '@/lib/site';
 
 // Dedupe the lookup so generateMetadata and the page share one query per request.
 const getJob = cache((id: string) => getJobById(id));
@@ -28,7 +29,7 @@ export async function generateMetadata({
   const description =
     job.description.replace(/\s+/g, " ").trim().slice(0, 155) ||
     `Apply for ${job.title} on Segwae.`;
-  const url = `https://segwae.com/jobs/${id}`;
+  const url = `${SITE_URL}/jobs/${id}`;
 
   return {
     title,

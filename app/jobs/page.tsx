@@ -10,15 +10,16 @@ import type { Job } from '@/lib/types'
 import { getActiveJobs } from '@/lib/hiring/queries'
 import { JobFilters } from '@/components/hiring/JobFilters'
 import { formatSalary } from '@/lib/currencies'
+import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Browse Jobs | Segwae',
   description: 'Explore full-time, part-time, remote, and contract job opportunities. Find your next role on Segwae.',
-  alternates: { canonical: 'https://segwae.com/jobs' },
+  alternates: { canonical: `${SITE_URL}/jobs` },
   openGraph: {
     title: 'Browse Jobs | Segwae',
     description: 'Explore full-time, part-time, remote, and contract job opportunities. Find your next role on Segwae.',
-    url: 'https://segwae.com/jobs',
+    url: `${SITE_URL}/jobs`,
     type: 'website',
   },
 }

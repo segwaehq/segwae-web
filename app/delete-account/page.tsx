@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { CONTACT_EMAIL, PROFILE_DISPLAY_PREFIX, SITE_DOMAIN } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Delete Account - Segwae',
@@ -34,7 +35,7 @@ export default function DeleteAccount() {
 
           <div className="bg-grey5 dark:bg-surface-raised border-l-4 border-grey3 dark:border-line p-6 rounded-r-lg">
             <h3 className="font-spaceGrotesk font-bold text-2xl mb-4 text-grey1 dark:text-content">Option B: Email Request</h3>
-            <p className="text-grey2 dark:text-content-muted mb-4">Send an email to: <a href="mailto:hello@segwae.com" className="text-mainPurple dark:text-[#b9a4f7] hover:underline font-semibold">hello@segwae.com</a></p>
+            <p className="text-grey2 dark:text-content-muted mb-4">Send an email to: <a href={`mailto:${CONTACT_EMAIL}`} className="text-mainPurple dark:text-[#b9a4f7] hover:underline font-semibold">{CONTACT_EMAIL}</a></p>
             <p className="text-grey2 dark:text-content-muted mb-3">Include the following information in your email:</p>
             <ul className="list-disc pl-6 text-grey2 dark:text-content-muted space-y-2">
               <li><strong>Subject:</strong> &quot;Account Deletion Request&quot;</li>
@@ -58,7 +59,7 @@ export default function DeleteAccount() {
             <li><strong>Media files:</strong> Profile photos, cover images, and video introductions</li>
             <li><strong>Documents:</strong> Uploaded resumes/CVs</li>
             <li><strong>Social media links:</strong> All connected social media accounts</li>
-            <li><strong>Your digital profile:</strong> Your segwae.com/username page will be permanently deactivated</li>
+            <li><strong>Your digital profile:</strong> Your {PROFILE_DISPLAY_PREFIX}username page will be permanently deactivated</li>
             <li><strong>Network data:</strong> Saved connections and contact lists</li>
             <li><strong>Account credentials:</strong> Login information and authentication data</li>
           </ul>
@@ -97,7 +98,7 @@ export default function DeleteAccount() {
             <p className="text-grey1 dark:text-content font-semibold mb-3">⚠️ Please read carefully before deleting your account:</p>
             <ul className="list-disc pl-6 text-grey2 dark:text-content-muted space-y-2">
               <li>
-                <strong>Your profile link will stop working:</strong> When you delete your account, your Segwae profile username (segwae.com/yourname) will be permanently removed and deactivated.
+                <strong>Your profile link will stop working:</strong> When you delete your account, your Segwae profile username ({PROFILE_DISPLAY_PREFIX}yourname) will be permanently removed and deactivated.
               </li>
               <li>
                 <strong>Physical NFC cards become inactive:</strong> Any physical NFC business cards you&apos;ve ordered will no longer work for sharing your profile, as the digital profile they link to will be deleted.
@@ -138,7 +139,7 @@ export default function DeleteAccount() {
             <li>Your physical NFC cards will continue to work when you reactivate</li>
           </ul>
           <p className="text-grey2 dark:text-content-muted mt-4">
-            To deactivate (instead of delete), contact us at <a href="mailto:hello@segwae.com" className="text-mainPurple dark:text-[#b9a4f7] hover:underline">hello@segwae.com</a> with the subject &quot;Deactivate Account&quot;.
+            To deactivate (instead of delete), contact us at <a href={`mailto:${CONTACT_EMAIL}`} className="text-mainPurple dark:text-[#b9a4f7] hover:underline">{CONTACT_EMAIL}</a> with the subject &quot;Deactivate Account&quot;.
           </p>
         </section>
 
@@ -148,8 +149,8 @@ export default function DeleteAccount() {
             If you have any questions about account deletion or need assistance with the process, please contact us:
           </p>
           <ul className="list-none text-grey2 dark:text-content-muted space-y-2">
-            <li><strong>Email:</strong> <a href="mailto:hello@segwae.com" className="text-mainPurple dark:text-[#b9a4f7] hover:underline">hello@segwae.com</a></li>
-            <li><strong>Website:</strong> <a href="/contact" className="text-mainPurple dark:text-[#b9a4f7] hover:underline">segwae.com/contact</a></li>
+            <li><strong>Email:</strong> <a href={`mailto:${CONTACT_EMAIL}`} className="text-mainPurple dark:text-[#b9a4f7] hover:underline">{CONTACT_EMAIL}</a></li>
+            <li><strong>Website:</strong> <a href="/contact" className="text-mainPurple dark:text-[#b9a4f7] hover:underline">{SITE_DOMAIN}/contact</a></li>
           </ul>
           <p className="text-grey2 dark:text-content-muted mt-4">
             Our support team is available to help you understand the implications of account deletion and answer any questions before you proceed.

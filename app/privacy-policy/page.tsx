@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { PRIVACY_EMAIL, SITE_DOMAIN } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy - Segwae',
@@ -134,8 +135,8 @@ export default function PrivacyPolicy() {
           <h2 className="font-spaceGrotesk font-bold text-3xl mb-4">Contact Us</h2>
           <p className="text-grey2 dark:text-content-muted mb-3">If you have questions about this Privacy Policy, please contact us at:</p>
           <ul className="list-none text-grey2 dark:text-content-muted space-y-2">
-            <li>Email: privacy@segwae.com</li>
-            <li>Website: <a href="/contact" className="text-mainPurple dark:text-[#b9a4f7] hover:underline">segwae.com/contact</a></li>
+            <li>Email: {PRIVACY_EMAIL}</li>
+            <li>Website: <a href="/contact" className="text-mainPurple dark:text-[#b9a4f7] hover:underline">{SITE_DOMAIN}/contact</a></li>
           </ul>
         </section>
       </div>

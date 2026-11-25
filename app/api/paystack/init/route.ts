@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { supabaseAdmin } from '@/lib/supabase/service'
 import { initializeTransaction } from '@/lib/paystack'
 import { PASS_PLANS, type PlanKey } from '@/lib/ai/entitlements'
+import { SITE_DOMAIN } from '@/lib/site'
 
 export const runtime = 'nodejs'
 
@@ -31,7 +32,7 @@ export async function POST(request: Request) {
 
   try {
     const init = await initializeTransaction({
-      email: user.email ?? `user-${user.id}@segwae.app`,
+      email: user.email ?? `user-${user.id}@${SITE_DOMAIN}`,
       amountKobo: cfg.amountKobo,
       callbackUrl,
       metadata: { userId: user.id, plan, source: 'segwae_ai' },

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { FaCamera, FaArrowUpRightFromSquare } from 'react-icons/fa6'
 import { toast } from 'sonner'
+import { PROFILE_DISPLAY_PREFIX } from '@/lib/site'
 
 interface ProfileData {
   id: string
@@ -282,7 +283,7 @@ export default function ProfilePage() {
                 Username
               </label>
               <div className="flex items-center gap-2">
-                <span className="text-sm font-medium text-[#9098A3] dark:text-content-subtle whitespace-nowrap">segwae.com/</span>
+                <span className="text-sm font-medium text-[#9098A3] dark:text-content-subtle whitespace-nowrap">{PROFILE_DISPLAY_PREFIX}</span>
                 <input
                   type="text"
                   id="username"

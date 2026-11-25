@@ -5,6 +5,7 @@ import Script from "next/script";
 import LayoutWrapper from "@/components/LayoutWrapper";
 import ThemeProvider from "@/components/ThemeProvider";
 import ThemedToaster from "@/components/ThemedToaster";
+import { SITE_URL } from '@/lib/site';
 
 
 const satoshi = localFont({
@@ -60,17 +61,17 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Segwae' }],
   alternates: {
-    canonical: 'https://segwae.com',
+    canonical: SITE_URL,
   },
   openGraph: {
     title: 'Segwae - Find Work That Matters',
     description:
       'Browse open roles, build a shareable professional profile, and connect with companies that value your work — all in one place.',
-    url: 'https://segwae.com',
+    url: SITE_URL,
     siteName: 'Segwae',
     images: [
       {
-        url: 'https://segwae.com/og-image.png',
+        url: `${SITE_URL}/og-image.png`,
         width: 1200,
         height: 630,
       },
@@ -83,7 +84,7 @@ export const metadata: Metadata = {
     title: 'Segwae - Find Work That Matters',
     description:
       'Browse open roles, build a shareable professional profile, and connect with companies that value your work — all in one place.',
-    images: ['https://segwae.com/og-image.png'],
+    images: [`${SITE_URL}/og-image.png`],
   },
 };
 
@@ -155,7 +156,7 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
 
-        <link rel="image_src" href="https://segwae.com/og-image.png" />
+        <link rel="image_src" href={`${SITE_URL}/og-image.png`} />
       </head>
       <body
         // className={`${geistSans.variable} ${geistMono.variable} antialiased`}

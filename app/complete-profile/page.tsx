@@ -11,6 +11,7 @@ import BioStep from '@/components/complete-profile/BioStep'
 import PhotoStep from '@/components/complete-profile/PhotoStep'
 import SocialLinksStep from '@/components/complete-profile/SocialLinksStep'
 import PortfolioStep from '@/components/complete-profile/PortfolioStep'
+import { PROFILE_DISPLAY_PREFIX } from '@/lib/site'
 
 interface ProfileData {
   phone: string
@@ -158,7 +159,7 @@ export default function CompleteProfilePage() {
         </h1>
         <p className="text-base font-medium text-grey3 dark:text-content-muted max-w-[380px] leading-relaxed">
           Your profile is live at{' '}
-          <span className="font-extrabold text-[#5A2DD4] dark:text-[#b9a4f7]">segwae.com/{handle}</span>. Time to get discovered.
+          <span className="font-extrabold text-[#5A2DD4] dark:text-[#b9a4f7]">{PROFILE_DISPLAY_PREFIX}{handle}</span>. Time to get discovered.
         </p>
         <div className="flex flex-wrap gap-3 justify-center mt-8">
           <Link
@@ -335,7 +336,7 @@ export default function CompleteProfilePage() {
               )}
 
               <div className="flex items-center justify-center mt-[18px] text-[11px] font-semibold text-[#B6B0C0]">
-                segwae.com/{handle}
+                {PROFILE_DISPLAY_PREFIX}{handle}
               </div>
             </div>
           </div>

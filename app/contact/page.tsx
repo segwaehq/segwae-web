@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { FaEnvelope, FaInstagram, FaLinkedinIn, FaXTwitter, FaArrowLeft } from 'react-icons/fa6'
+import { CONTACT_EMAIL } from '@/lib/site'
 
 const inputClass =
   'w-full px-4 py-3 border border-grey4 dark:border-line rounded-lg focus:outline-none focus:border-mainPurple dark:focus:border-[#6a4fb0] focus:ring-1 focus:ring-mainPurple font-openSans text-sm text-grey1 dark:text-content placeholder:text-grey3 dark:placeholder:text-content-subtle bg-white dark:bg-surface-sunken transition-colors'
@@ -127,10 +128,10 @@ export default function Contact() {
               <div>
                 <p className="font-satoshi text-xs text-white/30 mb-0.5 uppercase tracking-[0.12em]">Email</p>
                 <a
-                  href="mailto:hello@segwae.com"
+                  href={`mailto:${CONTACT_EMAIL}`}
                   className="font-openSans text-sm text-white/80 hover:text-white transition-colors"
                 >
-                  hello@segwae.com
+                  {CONTACT_EMAIL}
                 </a>
               </div>
             </div>

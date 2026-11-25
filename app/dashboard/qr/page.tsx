@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { FaDownload, FaArrowUpRightFromSquare, FaCopy } from "react-icons/fa6";
 import { toast } from "sonner";
 import QRCode from "qrcode";
+import { profileUrl as buildProfileUrl } from '@/lib/site';
 
 interface ProfileData {
   username: string | null;
@@ -30,14 +31,14 @@ export default function QRCodePage() {
 
   const getProfileUrl = () => {
     if (!profile?.username) return "";
-    return `https://segwae.com/profile/${profile.username}`;
+    return buildProfileUrl(profile.username);
   };
 
   const generatePrettyQR = useCallback(async () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const profileUrl = profile?.username ? `https://segwae.com/profile/${profile.username}` : "";
+    const profileUrl = profile?.username ? buildProfileUrl(profile.username) : "";
     const size = 512;
     const margin = 4;
 
