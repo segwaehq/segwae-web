@@ -28,7 +28,7 @@ export default function CompanySetupPage() {
   const [checking, setChecking] = useState(true)
   const [saving, setSaving] = useState(false)
   const [form, setForm] = useState({
-    name: '', industry: '', description: '', website: '', size: '', location: '',
+    name: '', industry: '', description: '', website: '', size: '', location: '', registration_number: '',
   })
 
   useEffect(() => {
@@ -159,6 +159,23 @@ export default function CompanySetupPage() {
               className={inputClass}
               placeholder="https://yourcompany.com"
             />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-[#15131C] dark:text-content mb-1.5 font-satoshi">
+              Registration number <span className="font-normal text-[#9098A3] dark:text-content-subtle normal-case">(CAC/RC, optional)</span>
+            </label>
+            <input
+              type="text"
+              name="registration_number"
+              value={form.registration_number}
+              onChange={handleChange}
+              className={inputClass}
+              placeholder="e.g. RC1234567"
+            />
+            <p className="text-xs text-[#9098A3] dark:text-content-subtle mt-1.5">
+              Helps us verify your company faster. You can add this later from your company profile.
+            </p>
           </div>
 
           <div>

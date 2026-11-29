@@ -36,7 +36,7 @@ export default function CompanyProfilePage() {
   const [logoPreview, setLogoPreview] = useState<string | null>(null)
   const [uploadingLogo, setUploadingLogo] = useState(false)
   const [form, setForm] = useState({
-    name: '', industry: '', description: '', website: '', size: '', location: '',
+    name: '', industry: '', description: '', website: '', size: '', location: '', registration_number: '',
   })
 
   useEffect(() => {
@@ -56,6 +56,7 @@ export default function CompanyProfilePage() {
           website: c.website ?? '',
           size: c.size ?? '',
           location: c.location ?? '',
+          registration_number: c.registration_number ?? '',
         })
         if (c.logo_url) setLogoPreview(c.logo_url)
       })
@@ -182,11 +183,15 @@ export default function CompanyProfilePage() {
             </div>
             <div>
               <p className="font-satoshi font-bold text-sm text-[#15131C] dark:text-content">{form.name || 'Your company'}</p>
-              {company?.is_verified && (
+              {company?.verification_status === 'verified' ? (
                 <span className="inline-flex items-center gap-1 mt-1 text-[10px] font-semibold font-satoshi text-[#16895E] bg-[#E7F6EF] dark:text-[#4ade9e] dark:bg-[#12271e] px-2 py-0.5 rounded-full">
                   <FaCheck className="w-2.5 h-2.5" /> Verified
                 </span>
-              )}
+              ) : company?.verification_status === 'pending' ? (
+                <span className="inline-flex items-center gap-1 mt-1 text-[10px] font-semibold font-satoshi text-[#9098A3] dark:text-content-subtle bg-[#F3F3F7] dark:bg-white/[0.06] px-2 py-0.5 rounded-full">
+                  Pending review
+                </span>
+              ) : null}
               <p className="text-xs text-[#9098A3] dark:text-content-subtle mt-1">Click the logo to upload a new one</p>
             </div>
           </div>
@@ -231,6 +236,13 @@ export default function CompanyProfilePage() {
           <div>
             <label className="block text-xs font-bold text-[#15131C] dark:text-content mb-1.5 font-satoshi">Website</label>
             <input name="website" value={form.website} onChange={handleChange} type="url" placeholder="https://yourcompany.com" className={inputClass} />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-[#15131C] dark:text-content mb-1.5 font-satoshi">
+              Registration number <span className="font-normal text-[#9098A3] dark:text-content-subtle normal-case">(CAC/RC, optional)</span>
+            </label>
+            <input name="registration_number" value={form.registration_number} onChange={handleChange} placeholder="e.g. RC1234567" className={inputClass} />
           </div>
 
           <div>

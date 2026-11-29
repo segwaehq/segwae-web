@@ -87,7 +87,11 @@ export interface Company {
   website: string | null
   size: '1-10' | '11-50' | '51-200' | '201-500' | '501-1000' | '1000+' | null
   location: string | null
+  registration_number: string | null
   is_verified: boolean
+  verification_status: 'pending' | 'verified' | 'rejected'
+  verified_at: string | null
+  verified_by: string | null
   created_at: string
   updated_at: string
 }

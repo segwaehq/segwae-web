@@ -2,11 +2,19 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 export default function AdminSidebar() {
   const pathname = usePathname()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [pendingCompanies, setPendingCompanies] = useState(0)
+
+  useEffect(() => {
+    fetch('/api/admin/companies/pending-count')
+      .then((r) => r.json())
+      .then((data) => setPendingCompanies(data.count ?? 0))
+      .catch(() => {})
+  }, [])
 
   const navItems = [
     {
@@ -51,6 +59,15 @@ export default function AdminSidebar() {
       icon: (
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Companies',
+      href: '/admin/companies',
+      icon: (
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0H5m14 0h2M5 21H3m8-16h.01M9 9h.01M9 13h.01M9 17h.01M13 9h.01M13 13h.01M13 17h.01" />
         </svg>
       ),
     },
@@ -170,7 +187,12 @@ export default function AdminSidebar() {
                     `}
                   >
                     {item.icon}
-                    <span>{item.name}</span>
+                    <span className="flex-1">{item.name}</span>
+                    {item.name === 'Companies' && pendingCompanies > 0 && (
+                      <span className="min-w-[20px] h-5 px-1.5 flex items-center justify-center rounded-full bg-red-500 text-white text-[11px] font-bold font-satoshi">
+                        {pendingCompanies}
+                      </span>
+                    )}
                   </Link>
                 </li>
               )

@@ -20,7 +20,7 @@ export async function getCompanyByOwner(ownerId: string): Promise<Company | null
 
 export async function createCompany(
   ownerId: string,
-  payload: Pick<Company, 'name'> & Partial<Omit<Company, 'id' | 'owner_id' | 'is_verified' | 'created_at' | 'updated_at'>>
+  payload: Pick<Company, 'name'> & Partial<Omit<Company, 'id' | 'owner_id' | 'is_verified' | 'verification_status' | 'verified_at' | 'verified_by' | 'created_at' | 'updated_at'>>
 ): Promise<Company> {
   const supabase = await createClient()
   const { data, error } = await supabase
@@ -34,7 +34,7 @@ export async function createCompany(
 
 export async function updateCompany(
   companyId: string,
-  payload: Partial<Omit<Company, 'id' | 'owner_id' | 'is_verified' | 'created_at' | 'updated_at'>>
+  payload: Partial<Omit<Company, 'id' | 'owner_id' | 'is_verified' | 'verification_status' | 'verified_at' | 'verified_by' | 'created_at' | 'updated_at'>>
 ): Promise<Company> {
   const supabase = await createClient()
   const { data, error } = await supabase
