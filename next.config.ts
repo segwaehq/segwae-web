@@ -26,12 +26,6 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'images.getsegwae.com', // keep in sync with SITE_DOMAIN in lib/site.ts
       },
-      // TEMPORARY: old image host, kept only so pages don't throw on rows not yet rewritten.
-      // Remove once migrations/2026-11-25_domain_getsegwae.sql has been run in Supabase.
-      {
-        protocol: 'https',
-        hostname: 'images.segwae.com',
-      },
     ],
   },
 };
