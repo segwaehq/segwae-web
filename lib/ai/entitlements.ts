@@ -1,4 +1,7 @@
 import { supabaseAdmin as admin } from '@/lib/supabase/service'
+import { PASS_PLANS, type PlanKey } from '@/lib/ai/passPlans'
+
+export { PASS_PLANS, type PlanKey }
 
 /**
  * Cost guardrail for the AI tools. Only the Tailor (Opus) is metered; Match Score
@@ -8,15 +11,6 @@ import { supabaseAdmin as admin } from '@/lib/supabase/service'
 
 /** Free tier: one Tailor, lifetime. Easily changed (or made monthly) here. */
 export const FREE_TAILOR_CAP = 1
-
-/** Pass plans — server-authoritative price (kobo), cap, and validity. Tunable. */
-export const PASS_PLANS = {
-  sprint: { label: 'Sprint Pass', amountKobo: 250_000, generations_cap: 8, days: 7 },
-  job_hunt: { label: 'Job-Hunt Pass', amountKobo: 500_000, generations_cap: 20, days: 30 },
-  topup: { label: 'Top-up (5 tailors)', amountKobo: 150_000, generations_cap: 5, days: null },
-} as const
-
-export type PlanKey = keyof typeof PASS_PLANS
 
 /** Grants a pass/top-up as a new entitlement bucket. Returns the new bucket id. */
 export async function grantPass(
