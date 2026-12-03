@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { getRequestUser } from '@/lib/supabase/api-auth'
 import { getMatchScore } from '@/lib/ai/resume-tools'
 import { resolveResumeInput } from '@/lib/ai/resume-input'
+import { consumeMatchScore, refundMatchScore, MATCH_SCORE_DAILY_CAP } from '@/lib/ai/matchUsage'
 
 export const runtime = 'nodejs'
 export const maxDuration = 60
@@ -33,6 +34,17 @@ export async function POST(request: Request) {
     )
   }
 
+  // Claimed only after input validation, so bad requests never use up the cap.
+  if (!(await consumeMatchScore(user.id))) {
+    return NextResponse.json(
+      {
+        error: 'daily_limit',
+        message: `You've used today's ${MATCH_SCORE_DAILY_CAP} free match scores. They reset at midnight (Lagos time), so try again tomorrow.`,
+      },
+      { status: 429 },
+    )
+  }
+
   try {
     const result = await getMatchScore({
       jobTitle: body?.jobTitle,
@@ -42,6 +54,7 @@ export async function POST(request: Request) {
     })
     return NextResponse.json({ result })
   } catch (err) {
+    await refundMatchScore(user.id) // a failed score never counts toward the cap
     return NextResponse.json(
       { error: err instanceof Error ? err.message : 'Failed to score match' },
       { status: 500 },

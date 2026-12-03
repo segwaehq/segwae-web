@@ -1,9 +1,9 @@
 import { notFound } from 'next/navigation'
-import { getUserProfile } from '@/lib/supabase'
+import { getPublicProfile, profileHandle } from '@/lib/supabase'
 import { trackProfileView } from '@/lib/analytics'
 import type { Metadata } from 'next'
 import ProfileClient from './ProfileClient'
-import { SITE_URL } from '@/lib/site'
+import { SITE_URL, profileUrl } from '@/lib/site'
 
 interface ProfilePageProps {
   // params: { username: string }
@@ -11,9 +11,8 @@ interface ProfilePageProps {
 }
 
 export async function generateMetadata({ params }: ProfilePageProps): Promise<Metadata> {
-  // const profile = await getUserProfile(params.username)
   const { username } = await params
-  const profile = await getUserProfile(username)
+  const profile = await getPublicProfile(username)
 
   if (!profile) {
     return {
@@ -21,23 +20,36 @@ export async function generateMetadata({ params }: ProfilePageProps): Promise<Me
     }
   }
 
+  const title = `${profile.name} - Segwae`
+  const description = profile.bio || `${profile.title} | Professional networking profile on Segwae`
+  const images = profile.profile_image_url
+    ? [{ url: profile.profile_image_url }]
+    : [{ url: `${SITE_URL}/logo.png` }]
+  // One canonical URL per person, whether they were reached by username or custom username.
+  const url = profileUrl(profileHandle(profile))
+
   return {
-    title: `${profile.name} - Segwae`,
-    description: profile.bio || `${profile.title} | Professional networking profile on Segwae`,
+    title,
+    description,
+    alternates: { canonical: url },
     openGraph: {
-      title: `${profile.name} - Segwae`,
+      title,
       description: profile.bio || `${profile.title} | Professional networking profile`,
-      images: profile.profile_image_url
-        ? [{ url: profile.profile_image_url }]
-        : [{ url: `${SITE_URL}/logo.png` }],
+      url,
+      images,
+    },
+    twitter: {
+      card: 'summary',
+      title,
+      description,
+      images: images.map((i) => i.url),
     },
   }
 }
 
 export default async function ProfilePage({ params }: ProfilePageProps) {
-  // const profile = await getUserProfile(params.username)
   const { username } = await params
-  const profile = await getUserProfile(username)
+  const profile = await getPublicProfile(username)
 
   if (!profile) {
     notFound()
@@ -46,5 +58,7 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
   // Track profile view (server-side)
   await trackProfileView(profile.id)
 
-  return <ProfileClient profile={profile} />
+  // Only fields the owner made visible reach the browser; the id stays on the server.
+  const { id: _id, ...publicProfile } = profile
+  return <ProfileClient profile={publicProfile} />
 }

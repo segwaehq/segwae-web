@@ -10,3 +10,10 @@ export const PASS_PLANS = {
 } as const
 
 export type PlanKey = keyof typeof PASS_PLANS
+
+/**
+ * Free Match Scores per user per day (resets at midnight Africa/Lagos). Not
+ * raised by passes. Enforced in lib/ai/matchUsage.ts; lives here so client
+ * pages and /terms can show it.
+ */
+export const MATCH_SCORE_DAILY_CAP = 20

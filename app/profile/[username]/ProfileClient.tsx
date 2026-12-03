@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import Image from "next/image";
-import { UserProfile } from "@/lib/supabase";
+import type { PublicProfile } from "@/lib/supabase";
 import {
   FaBehance,
   FaDribbble,
@@ -78,7 +78,7 @@ const prettyDomain = (u: string) =>
     .replace(/^www\./i, "")
     .replace(/\/$/, "");
 
-export default function ProfileClient({ profile }: { profile: UserProfile }) {
+export default function ProfileClient({ profile }: { profile: PublicProfile }) {
   const [showVideoModal, setShowVideoModal] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -130,19 +130,12 @@ export default function ProfileClient({ profile }: { profile: UserProfile }) {
         };
   };
 
-  // Use web_preferences toggles if available, fallback to defaults
-  const prefs = profile.user_web_preferences;
-  const showEmail = prefs?.show_email ?? true;
-  const showPhone = prefs?.show_phone ?? true;
-  const showPortfolio = prefs?.show_portfolio ?? true;
-  const showResume = prefs?.show_resume ?? true;
-  const showProfileVideo = prefs?.show_profile_video ?? true;
-
-  const hasProfileVideo = !!profile.profile_video_url && showProfileVideo;
+  // Visibility settings are applied on the server (toPublicProfile): hidden
+  // fields arrive as null and only enabled social links are sent.
+  const hasProfileVideo = !!profile.profile_video_url;
   const handle = profile.custom_username || profile.username;
 
-  const enabledSocials =
-    profile.social_links?.filter((link) => link.is_enabled) ?? [];
+  const enabledSocials = profile.social_links;
 
   const handleShare = async () => {
     const url = window.location.href;
@@ -164,9 +157,9 @@ export default function ProfileClient({ profile }: { profile: UserProfile }) {
   const saveContact = () => {
     const lines = ["BEGIN:VCARD", "VERSION:3.0", `FN:${profile.name}`];
     if (profile.title) lines.push(`TITLE:${profile.title}`);
-    if (showEmail && profile.email) lines.push(`EMAIL:${profile.email}`);
-    if (showPhone && profile.phone) lines.push(`TEL:${profile.phone}`);
-    if (showPortfolio && profile.portfolio_or_website_link)
+    if (profile.email) lines.push(`EMAIL:${profile.email}`);
+    if (profile.phone) lines.push(`TEL:${profile.phone}`);
+    if (profile.portfolio_or_website_link)
       lines.push(`URL:${normalizeUrl(profile.portfolio_or_website_link)}`);
     lines.push("END:VCARD");
 
@@ -234,7 +227,7 @@ export default function ProfileClient({ profile }: { profile: UserProfile }) {
                   <video
                     ref={videoRef}
                     src={profile.profile_video_url || undefined}
-                    poster={profile.profile_video_thumbnail_url || undefined}
+                    poster={profile.profile_video_thumb_url || undefined}
                     autoPlay
                     muted
                     loop
@@ -320,7 +313,7 @@ export default function ProfileClient({ profile }: { profile: UserProfile }) {
 
           {/* Contact cards */}
           <div className="grid grid-cols-2 gap-2.5">
-            {showEmail && profile.email && (
+            {profile.email && (
               <a
                 href={`mailto:${profile.email}`}
                 className="flex items-center gap-[11px] p-[14px] rounded-[15px] bg-[#F6F5FA] dark:bg-white/[0.04] hover:bg-[#F0ECFB] dark:hover:bg-white/[0.07] transition-colors"
@@ -337,7 +330,7 @@ export default function ProfileClient({ profile }: { profile: UserProfile }) {
                 </span>
               </a>
             )}
-            {showPhone && profile.phone && (
+            {profile.phone && (
               <a
                 href={`tel:${profile.phone}`}
                 className="flex items-center gap-[11px] p-[14px] rounded-[15px] bg-[#F6F5FA] dark:bg-white/[0.04] hover:bg-[#F0ECFB] dark:hover:bg-white/[0.07] transition-colors"
@@ -353,7 +346,7 @@ export default function ProfileClient({ profile }: { profile: UserProfile }) {
                 </span>
               </a>
             )}
-            {showPortfolio && profile.portfolio_or_website_link && (
+            {profile.portfolio_or_website_link && (
               <a
                 href={normalizeUrl(profile.portfolio_or_website_link)}
                 target="_blank"
@@ -372,7 +365,7 @@ export default function ProfileClient({ profile }: { profile: UserProfile }) {
                 </span>
               </a>
             )}
-            {showResume && profile.resume_file_url && (
+            {profile.resume_file_url && (
               <a
                 href={profile.resume_file_url}
                 target="_blank"

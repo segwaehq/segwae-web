@@ -1,6 +1,12 @@
+import type { Metadata } from 'next'
 import HomeClient, { type PreviewJob } from '@/components/HomeClient'
 import { getActiveJobs } from '@/lib/hiring/queries'
 import { formatSalary } from '@/lib/currencies'
+import { SITE_URL } from '@/lib/site'
+
+export const metadata: Metadata = {
+  alternates: { canonical: SITE_URL },
+}
 
 const WORK_MODE_LABEL: Record<'remote' | 'onsite' | 'hybrid', PreviewJob['mode']> = {
   remote: 'Remote',

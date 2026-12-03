@@ -60,14 +60,13 @@ export const metadata: Metadata = {
     'professional networking',
   ],
   authors: [{ name: 'Segwae' }],
-  alternates: {
-    canonical: SITE_URL,
-  },
+  // No `alternates.canonical` or `openGraph.url` here: every page inherits root
+  // metadata, so a URL set here would tell Google (and link previews) that every
+  // page without its own value IS the homepage. Each page sets its own canonical.
   openGraph: {
     title: 'Segwae - Find Work That Matters',
     description:
       'Browse open roles, build a shareable professional profile, and connect with companies that value your work — all in one place.',
-    url: SITE_URL,
     siteName: 'Segwae',
     images: [
       {

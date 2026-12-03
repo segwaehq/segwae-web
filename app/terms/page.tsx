@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
-import { PASS_PLANS } from '@/lib/ai/passPlans'
-import { SITE_DOMAIN, SUPPORT_EMAIL } from '@/lib/site'
+import { MATCH_SCORE_DAILY_CAP, PASS_PLANS } from '@/lib/ai/passPlans'
+import { SITE_DOMAIN, SITE_URL, SUPPORT_EMAIL } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Terms of Service - Segwae',
   description: 'Segwae terms of service and user agreement',
+  alternates: { canonical: `${SITE_URL}/terms` },
 }
 
 // Update this date whenever the content of these Terms changes.
-const LAST_UPDATED = '1 December 2026'
+const LAST_UPDATED = '2 December 2026'
 
 const naira = (kobo: number) => `₦${(kobo / 100).toLocaleString('en-NG')}`
 
@@ -69,7 +70,7 @@ export default function TermsOfService() {
             <li>Access to basic features</li>
             <li>Auto-generated username</li>
             <li>Unlimited connections</li>
-            <li>Unlimited AI match scores</li>
+            <li>Up to {MATCH_SCORE_DAILY_CAP} AI match scores a day (resets at midnight, Lagos time)</li>
             <li>One free AI credit per account</li>
           </ul>
 

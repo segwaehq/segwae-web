@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
-import { PRIVACY_EMAIL, SITE_DOMAIN } from '@/lib/site'
+import { PRIVACY_EMAIL, PROFILE_DISPLAY_PREFIX, SITE_DOMAIN, SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy - Segwae',
   description: 'Segwae privacy policy and data protection information',
+  alternates: { canonical: `${SITE_URL}/privacy-policy` },
 }
 
 export default function PrivacyPolicy() {
@@ -82,6 +83,9 @@ export default function PrivacyPolicy() {
             <li>Portfolio/website visibility</li>
             <li>Profile video visibility</li>
           </ul>
+          <p className="text-grey2 dark:text-content-muted mt-4">
+            Your public profile ({PROFILE_DISPLAY_PREFIX}yourname) can be viewed by anyone who has the link. Once your profile is complete, we also list it so search engines such as Google can find it and show it in search results. Details you hide with the settings above are not included on your public profile, so search engines don&apos;t see them either.
+          </p>
         </section>
 
         <section className="mb-12">

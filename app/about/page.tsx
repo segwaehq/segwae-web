@@ -1,8 +1,11 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
+import { SITE_URL } from '@/lib/site'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'About — Segwae',
   description: 'Learn about Segwae, the professional networking platform that makes connections effortless.',
+  alternates: { canonical: `${SITE_URL}/about` },
 }
 
 const VALUES = [

@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
-import { PROFILE_DISPLAY_PREFIX, SITE_DOMAIN, SUPPORT_EMAIL } from '@/lib/site'
+import { PROFILE_DISPLAY_PREFIX, SITE_DOMAIN, SITE_URL, SUPPORT_EMAIL } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Delete Account - Segwae',
   description: 'Request deletion of your Segwae account and associated data',
+  alternates: { canonical: `${SITE_URL}/delete-account` },
 }
 
 export default function DeleteAccount() {

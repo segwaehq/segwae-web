@@ -1,11 +1,13 @@
 import Link from 'next/link'
 import { getProducts } from '@/lib/supabase'
 import StoreClient from './StoreClient'
-import { PROFILE_DISPLAY_PREFIX } from '@/lib/site'
+import type { Metadata } from 'next'
+import { PROFILE_DISPLAY_PREFIX, SITE_URL } from '@/lib/site'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Store — Segwae',
   description: 'Premium NFC cards that share your Segwae profile with a single tap. No app needed on their end.',
+  alternates: { canonical: `${SITE_URL}/store` },
 }
 
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.segwae.app'

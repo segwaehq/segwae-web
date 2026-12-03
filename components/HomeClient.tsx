@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { MATCH_SCORE_DAILY_CAP } from '@/lib/ai/passPlans'
 import { motion, useInView } from 'framer-motion'
 import { useRef, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -143,7 +144,7 @@ const AI_TOOLS = [
     icon: FaGaugeHigh,
     name: 'Match Score',
     tag: 'Free',
-    desc: 'See how well your resume fits a role before you apply — and exactly what to sharpen. Unlimited, always free.',
+    desc: `See how well your resume fits a role before you apply — and exactly what to sharpen. ${MATCH_SCORE_DAILY_CAP} a day, always free.`,
   },
   {
     icon: FaWandMagicSparkles,

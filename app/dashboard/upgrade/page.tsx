@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { MATCH_SCORE_DAILY_CAP } from '@/lib/ai/passPlans'
 import {
   FaBolt,
   FaRocket,
@@ -39,7 +40,7 @@ const PLANS: Plan[] = [
     features: [
       '8 AI credits — each tailors a resume (cover letter included) or preps for an interview',
       'One-click PDF export in the Segwae template',
-      'Unlimited match scores (always free)',
+      `${MATCH_SCORE_DAILY_CAP} free match scores a day (always free)`,
       'Active for 7 days',
     ],
   },
@@ -54,7 +55,7 @@ const PLANS: Plan[] = [
     features: [
       '20 AI credits — each tailors a resume (cover letter included) or preps for an interview',
       'One-click PDF export in the Segwae template',
-      'Unlimited match scores (always free)',
+      `${MATCH_SCORE_DAILY_CAP} free match scores a day (always free)`,
       'Active for 30 days',
     ],
     highlight: true,

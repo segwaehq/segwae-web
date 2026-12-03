@@ -4,8 +4,9 @@ import { PASS_PLANS, type PlanKey } from '@/lib/ai/passPlans'
 export { PASS_PLANS, type PlanKey }
 
 /**
- * Cost guardrail for the AI tools. Only the Tailor (Opus) is metered; Match Score
- * (Haiku) stays free/unlimited. Uses the service-role client (bypasses RLS) — see
+ * Cost guardrail for the AI tools. Tailor + Interview Prep draw from these buckets;
+ * Match Score (Haiku) is free with a separate daily cap (lib/ai/matchUsage.ts).
+ * Uses the service-role client (bypasses RLS) — see
  * the store orders route for the same pattern. Server-only.
  */
 
