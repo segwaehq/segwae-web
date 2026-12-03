@@ -29,7 +29,7 @@ export default function DeleteAccount() {
               <li>On the <strong>Home</strong> tab, tap the <strong>Settings</strong> (gear) icon at the top right of the screen</li>
               <li>Scroll down to the <strong>Account</strong> section and tap <strong>&quot;Delete Account&quot;</strong></li>
               <li>Read the warning, type <strong>DELETE</strong> in capital letters, then tap <strong>&quot;Delete Account&quot;</strong></li>
-              <li>Your account is now scheduled for deletion and will be permanently deleted after a <strong>48-hour grace period</strong></li>
+              <li>Your account is now scheduled for deletion and will be permanently deleted after a <strong>48-hour grace period</strong> (within 24 hours of it ending)</li>
             </ol>
             <p className="text-grey2 dark:text-content-muted mt-4">
               <strong>Changed your mind?</strong> During the 48 hours, open <strong>Settings</strong> again and tap <strong>&quot;Cancel Deletion&quot;</strong>.
@@ -91,7 +91,7 @@ export default function DeleteAccount() {
             <ul className="list-none text-grey2 dark:text-content-muted space-y-3">
               <li className="flex items-start">
                 <span className="font-spaceGrotesk font-bold text-mainPurple dark:text-[#b9a4f7] mr-3 mt-1">•</span>
-                <span><strong>Profile & personal data:</strong> Deleted when the 48-hour grace period ends (in-app requests), or within 7 business days (email requests)</span>
+                <span><strong>Profile & personal data:</strong> Deleted within 24 hours after the 48-hour grace period ends (in-app requests), or within 7 business days (email requests)</span>
               </li>
               <li className="flex items-start">
                 <span className="font-spaceGrotesk font-bold text-mainPurple dark:text-[#b9a4f7] mr-3 mt-1">•</span>
